@@ -39,8 +39,13 @@ export const services: Service[] = [
   {
     id: "6",
     name: "Королівське гоління",
-    description: "Гоління небезпечною бритвою з гарячими рушниками та доглядом.",
+    description:
+      "Гоління небезпечною бритвою з гарячими рушниками та доглядом.",
     durationMin: 90,
     price: 800,
   },
 ];
+
+export function getServiceById(id: string): Service | undefined {
+  return services.find((item) => item.id === id);
+}

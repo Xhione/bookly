@@ -1,5 +1,5 @@
 import type { Service } from "@/lib/types";
-
+import Link from "next/link";
 interface ServiceCardProps {
   service: Service;
 }
@@ -13,9 +13,13 @@ export default function ServiceCard({ service }: ServiceCardProps) {
         <span className="font-medium">
           {service.durationMin} хв · {service.price} ₴
         </span>
-        <button className="rounded-lg bg-black px-5 py-2 text-sm text-white hover:bg-gray-800">
+
+        <Link
+          href={`/services/${service.id}`}
+          className="rounded-lg bg-black px-5 py-2 text-sm text-white hover:bg-gray-800"
+        >
           Записатись
-        </button>
+        </Link>
       </div>
     </article>
   );
