@@ -1,3 +1,4 @@
+import DatePicker from "@/components/DatePicker";
 import { getServiceById, services } from "@/lib/mock-services";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -22,6 +23,7 @@ export default async function ServicePage({
       <span className="font-medium">
         {service.durationMin} хв · {service.price} ₴
       </span>
+      <DatePicker />
       <Link
         href="/"
         className="rounded-lg bg-black px-5 py-2 text-sm text-white hover:bg-gray-800"
