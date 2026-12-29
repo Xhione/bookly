@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 
 function getNextDays(days: number): Date[] {
   const nextDaysArr = [];
@@ -15,6 +15,25 @@ function getNextDays(days: number): Date[] {
 }
 
 export default function DatePicker() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex flex-wrap gap-2">
+          {[1, 2, 3, 4, 5, 6, 7].map((btn) => (
+            <div
+              key={btn}
+              className="h-[42px] w-28 animate-pulse rounded-lg bg-gray-200"
+            />
+          ))}
+        </div>
+      }
+    >
+      <DatePickerButton />
+    </Suspense>
+  );
+}
+
+function DatePickerButton() {
   const days = getNextDays(7);
   const [selected, setSelected] = useState<number | null>(null);
   return (
