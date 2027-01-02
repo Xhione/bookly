@@ -1,25 +1,23 @@
 export function validateBooking(body: unknown): string[] {
   const err: string[] = [];
-  const { name, time, guests } = (body ?? {}) as Record<string, unknown>;
+  const { name, serviceId, startsAt } = (body ?? {}) as Record<string, unknown>;
 
   const isNameOk = typeof name === "string" && name.trim().length >= 2;
-  const isTimeOk =
-    typeof time === "string" && time.length === 5 && time[2] === ":";
-  const isGuestsOk =
-    guests === undefined ||
-    (typeof guests === "number" &&
-      Number.isInteger(guests) &&
-      guests >= 1 &&
-      guests <= 10);
+  const isServiceIdOk =
+    typeof serviceId === "number" &&
+    Number.isInteger(serviceId) &&
+    serviceId >= 1;
+  const isStartsAtOk =
+    typeof startsAt === "string" && !Number.isNaN(Date.parse(startsAt));
 
   if (!isNameOk) {
     err.push("Invalid name");
   }
-  if (!isTimeOk) {
-    err.push("Invalid time");
+  if (!isServiceIdOk) {
+    err.push("Invalid serviceId");
   }
-  if (!isGuestsOk) {
-    err.push("Invalid guests");
+  if (!isStartsAtOk) {
+    err.push("Invalid startsAt");
   }
 
   return err;
