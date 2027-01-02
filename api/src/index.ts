@@ -1,6 +1,8 @@
 import express from "express";
 import { validateBooking } from "./validateBooking.ts";
-import { getServiceById, services } from "./services.ts";
+
+import { prisma } from "./db.ts";
+
 const app = express();
 
 app.use(express.json());
@@ -9,14 +11,18 @@ app.get("/health", (req, res) => {
   res.json({ status: "ok" });
 });
 
-app.get("/services", (req, res) => {
+app.get("/services", async (req, res) => {
+  const services = await prisma.service.findMany();
+
   res.json({ services });
 });
 
-app.get("/services/:id", (req, res) => {
-  const id = req.params.id;
-  const service = getServiceById(id);
-
+app.get("/services/:id", async (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id)) {
+    return res.status(400).json({ error: "Invalid id" });
+  }
+  const service = await prisma.service.findUnique({ where: { id } });
   if (!service) {
     return res.status(404).json({ error: "Service not found" });
   }
